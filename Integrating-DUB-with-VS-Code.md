@@ -1,4 +1,4 @@
-To build and run tests within VS Code you need to setup a tasks.json file in the .vscode folder of where the dub.json is located. VS Code allows you to define tasks for a variety of external tools but has the concept of two built in tasks in particular, Build (Shift-Ctrl-B) and Test (Shift-Ctrl-T). 
+To build and run tests within VS Code you need to setup a tasks.json file in the .vscode folder where the dub.json is located. VS Code allows you to define tasks for a variety of external tools but has the concept of two built in tasks in particular, Build (Shift-Ctrl-B) and Test (Shift-Ctrl-T). 
 
 The file below defines a tasks.json file for DUB that includes a problem matcher for DMD warnings and errors so that VS Code displays the error messages appropriately. Note that the taskName in the file corresponds to the command passed to DUB, thus if you want to bind the Test task to run the application instead, just change the test taskName to 'run'.
 
