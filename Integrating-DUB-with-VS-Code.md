@@ -2,7 +2,7 @@ To build and run tests within VS Code you need to setup a tasks.json file in the
 
 The file below defines a tasks.json file for DUB that includes a problem matcher for DMD warnings and errors so that VS Code displays the error messages appropriately. Note that the taskName in the file corresponds to the command passed to DUB, thus if you want to bind the Test task to run the application instead, just change the test taskName to 'run'.
 
-```
+```json
 // Available variables which can be used inside of strings.
 // ${workspaceRoot}: the root folder of the team
 // ${file}: the current opened file
