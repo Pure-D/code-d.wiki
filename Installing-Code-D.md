@@ -16,6 +16,10 @@ Note that all of these dependencies are in the form of binaries which are run as
 
 Use the appropriate installation method for the OS you are using, on Linux VS Code should be available as a package in your distro's repository.
 
+## Installation of DCD, DScanner, Dfmt and workspace-d using the workspace-d installer
+
+[workspace-d](https://github.com/Pure-D/workspace-d) contains an installer guiding you through the installation of all the following programs. Obtain the latest workspace-d release and simply run `install.sh`/`install.bat` and simply press return to install all components. If the installation fails on some program, you can simply retry installing it without that program and then afterwards manually install that program as described below.
+
 ## Install DCD
 
 The install instructions for DCD are on the DCD home page located [here](https://github.com/Hackerpilot/DCD). Once you have followed the instructions you need to configure a DCD configuration file. Note that contrary to the instructions on the DCD home page, the configuration on Posix systems is located at ~/.config/dcd/dcd.conf. In the DCD configuration file you need to specify the path to the source of the D core libraries (i.e. phobos) on your system.
@@ -38,7 +42,7 @@ Once the binary is built, ensure it is available on the path.
 
 ## Install workspace-d
 
-This application provides a unified layer to manage DCD, dfmt and Dscanner. The home page of the application can be found [here](https://github.com/WebFreak001/workspace-d). To build the binary, simply clone the repository and run the following command:
+This application provides a unified layer to manage DCD, dfmt and Dscanner. The home page of the application can be found [here](https://github.com/Pure-D/workspace-d). To build the binary, simply clone the repository and run the following command:
 ```
 dub build -build=release
 ```
@@ -46,7 +50,11 @@ Once the binary is built, ensure it is available on the path.
 
 ## Install code-d
 
-Use the following instructions to install code-d:
+Use the built-in extension manager using `Ctrl-P` -> `ext install webfreak.code-d`
+
+OR
+
+Run these commands to get the latest possibly unstable features:
 
 ```
 cd ~/.vscode/extensions/
