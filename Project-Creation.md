@@ -23,4 +23,4 @@ If everything went right, your selected project will start now. The web server t
 
 Congratulations, you now have created a D project which you can extend from now. The functions code-d provides will help you on your way to become a great D developer.
 
-If you want to change how dub builds your project or where it generates the files, check the [Dub Project Settings] page`
+If you want to change how dub builds your project or where it generates the files, check the [Dub Project Settings](https://github.com/Pure-D/code-d/wiki/Dub-Project-Settings) page
