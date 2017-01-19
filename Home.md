@@ -6,6 +6,7 @@ Code-D has a variety of features aiming to improve the coding experience such as
 * Syntax highlighting for D, script.d from arsd, DlangUI markup language, SDL files, vibe.d Diet files
 * Snippets
 * Auto-Completion & static linting for `dub.json` files, `dub.sdl` files and DlangUI markup language
+* GUI Editor for `dub.json` files
 * Auto-Completion for D using DCD
 * Showing calltips & documentation using DCD
 * Finding global symbols using DCD
@@ -18,3 +19,4 @@ Code-D has a variety of features aiming to improve the coding experience such as
 * Uploading code sections to dpaste.com
 * Showing GC calls from the profilegc.log file
 * Instantly running D source files using RDMD
+* Auto-Fix for issues like missing imports
