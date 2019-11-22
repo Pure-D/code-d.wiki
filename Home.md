@@ -16,7 +16,6 @@ Code-D has a variety of features aiming to improve the coding experience such as
 * Statically linting the code using Dscanner
 * Dynamically showing compilation errors by invoking dub without any binary output
 * Building, running & debugging the project from within VSCode
-* Uploading code sections to dpaste.com
 * Showing GC calls from the profilegc.log file
 * Instantly running D source files using RDMD
 * Auto-Fix for issues like missing imports
