@@ -1,3 +1,6 @@
+
+# !!! This feature is broken in recent versions of vscode due to usage of legacy API !!!
+
 code-d provides a powerful GUI to edit dub.json files, which can be very useful for people who don't have any experience for dub. It also adds powerful auto-completion for dub.json as well as dub.sdl files for more experienced users.
 
 To access the project settings either run `Open project settings` in your command palette (Ctrl-Shift-P) or select the dub.json you want to edit and hit the button at the top right to open the editor.
