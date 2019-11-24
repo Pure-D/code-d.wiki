@@ -1,65 +1,118 @@
 # Installing Code-D
 
-Installing Code-D is a multi-step process as it has dependencies on the following projects which must all be installed first:
+Installing code-d and all its dependencies can be done by simply installing code-d (`ext install webfreak.code-d`) from the VSCode marketplace inside the editor.
 
-* Install Visual Studio Code
-* DCD
-* DScanner
-* Dfmt
-* Workspace-d
+![search for code-d in VSCode marketplace](https://wfr.moe/f6t9Tx.png)
 
-These instructions are assuming that you have not previously setup any of these dependencies.
+Simply click this and hit the **Install** button.
 
-Note that all of these dependencies are in the form of binaries which are run as external processes. Thus they must be accessible in your path. This means that you must either alter your system path to include the paths to these files or copy the files to a common location that is included in the path.
+Afterwards code-d will install its dependencies (serve-d and DCD) and D should be ready to use. You might need to reload the window on first installation if things don't work correctly. code-d will only initialize when a D project is opened. Simply open a .d file inside some folder or have a folder opened with a dub.json or dub.sdl file.
 
-## Install Visual Studio Code
+Note: code-d only works when a folder is opened inside VSCode and not just loose files.
 
-Use the appropriate installation method for the OS you are using, on Linux VS Code should be available as a package in your distro's repository.
+## First time installing D
 
-## Installation of DCD, DScanner, Dfmt and workspace-d using the workspace-d installer
+If you don't have D installed, code-d will open the D compiler download page for you where you simply select your compiler of choice and install it for your OS.
 
-[workspace-d](https://github.com/Pure-D/workspace-d) contains an installer guiding you through the installation of all the following programs. Obtain the latest workspace-d release and simply run `install.sh`/`install.bat` and simply press return to install all components. If the installation fails on some program, you can simply retry installing it without that program and then afterwards manually install that program as described below.
+If you are on Windows, you will probably need to restart your PC after D is installed so it is accessible in the PATH from within VSCode and its extensions.
 
-## Install DCD
+After you are done, reload VSCode (F1 -> Developer: Reload Window) and open a D project, everything should work now.
 
-The install instructions for DCD are on the DCD home page located [here](https://github.com/Hackerpilot/DCD). Once you have followed the instructions you need to configure a DCD configuration file. Note that contrary to the instructions on the DCD home page, the configuration on Posix systems is located at ~/.config/dcd/dcd.conf. In the DCD configuration file you need to specify the path to the source of the D core libraries (i.e. phobos) on your system.
+![vscode reload button](https://wfr.moe/f6tTGM.png)
 
-Once you have edited the configuration file and ensured that dcd-server and dcd-client are available on the path, test your DCD installation by running dcd-server from the command line and make sure no errors are displayed.
+## Verifying functionality
 
-## Install DScanner
+First open a folder with a D project or a blank one to create a project in. With a folder opened, simply open any D file and then in the bottom panels, check the **Output** tab.
 
-The install instructions for DScanner are on it's home page located [here](https://github.com/Hackerpilot/DScanner). DScanner is by the same developer as DCD and the installation instructions are very similar to DCD.
+![output tab to check](https://wfr.moe/f6tToC.png)
 
-Once the binary is built, ensure it is available on the path.
+In here at the right you should see a drop-down menu. If you can see `code-d & serve-d` in this then it means the extension is working and running.
 
-## Install Dfmt
+![serve-d in the output panel drop down](https://wfr.moe/f6tusg.png)
 
-The install instructions for Dfmt are on it's home page located [here](https://github.com/Hackerpilot/dfmt). Dfmt is by the same developer as DCD and DScanner the installation instructions are very similar to both.
+If you experience any issues, check this tab for possible errors and log for debugging purposes when submitting an issue.
 
-This application formats D code to a specified standard. This standard is configured in a file called .editorconfig. If you find that the default formatting is not to your liking, try copying this file to the same location where dub.json is found and modify it as desired.
+## Finding Issues
 
-Once the binary is built, ensure it is available on the path.
+### Wrong Syntax Highlighting
 
-## Install workspace-d
+Create a minimal reproduction test case and open an issue in this repository with what you see (a screenshot), the code to copy and what you expect should be highlit differently.
 
-This application provides a unified layer to manage DCD, dfmt and Dscanner. The home page of the application can be found [here](https://github.com/Pure-D/workspace-d). To build the binary, simply clone the repository and run the following command:
+### Missing Auto-Completion
+
+**Auto completion completely missing**
+
+If you try to auto complete in a D file and it's completely missing as in only showing words that have been previously typed (indicated by the "abc" icon) and snippets (indicated by rectangles with dotted bottom line):
+
+![missing auto completion](https://wfr.moe/f6tPgz.png)
+
+Then it might be one of several issues:
+
+- You didn't open VSCode in a folder
+- There are problems with your DCD installation
+- There are problems with your serve-d installation
+- D auto completion is explicitly disabled in user settings
+
+If you are sure it's neither of these, try simply reloading the window to see if it fixes it.
+
+If this doesn't fix your problem, check if your automatically installed DCD installation is working properly: In your user settings there is the DCD Client Path (`d.dcdClientPath`) and DCD Server Path (`d.dcdServerPath`) property. Both point to an executable path which is executed. Try running both executables using the `--version` argument. If one or both don't work properly, manually [download DCD](https://github.com/dlang-community/DCD/releases), extract the executables and update the paths in your user settings. Reload VSCode to apply the changes.
+
+Also check `--version` of the Serve-D path executable (`d.stdlibPath`) to see if this one is working too. You can also obtain precompiled releases for it [here](https://github.com/Pure-D/serve-d/releases).
+
+If both of these are reporting working values, check the log inside the code-d & serve-d output tab. (See section below) If you can't find the issue or have identified it and found it to be reproducible, please [open an issue](https://github.com/Pure-D/code-d/issues/new).
+
+**Missing auto completion of phobos (`std.`, `core.`, `etc.` and built-in methods and types)**
+
+If your symbols inside the current file are all completing properly using proper icons but for example `import std.` doesn't auto-complete and functions also don't show then your phobos import paths (`d.stdlibPath` user setting) are not configured properly.
+
+By default serve-d tries to find the import paths using the dmd configuration if dmd is accessible over the path or some predefined locations in the host system. You can see the full automatic resolution of stdlib paths [here](https://github.com/Pure-D/serve-d/blob/0c6e62865b848f0aa4d1ecf3c214903b8906b74f/source/served/types.d#L136).
+
+You can also see a few default values [in package.json](https://github.com/Pure-D/code-d/blob/aca7e1e9394ba41279394a392cb984852278f105/package.json#L195) which also auto complete if you edit them in your VSCode config.
+
+For specifying the correct directories, all specified directories together should within at least contain the folders `core/`, `etc/`, `std/` and a file called `object.d`. When configured, reload VSCode to make sure all changes are applied.
+
+**Missing auto completion of dub dependencies**
+
+When first opening a project or freshly adding dub dependencies, auto completion for them might be missing.
+
+To fix this, open the "Dub Dependencies" panel in the files view in vscode:
+
+![dub dependencies panel with missing dependency version](https://wfr.moe/f6tPDs.png)
+
+If you can see a dependency without version number and just a trailing `:` as shown in this screenshot, you know that a dependency is not loaded.
+
+To fix this, simply run your dub project once or run `dub upgrade`. When finished, click the reload button at the right of the dub dependencies panel. When done, it should show the version number and auto completion should automatically work.
+
+![working dub dependencies panel](https://wfr.moe/f6tEYX.png)
+
+Note: some dependencies are partially or fully broken for auto completion from the start due to the design of the API or the file layout and its compatibility with DCD. In this case, when the dub dependencies panel looks good, it is not really possible to fix auto completion issues.
+
+**Missing auto completion of local files**
+
+If symbols in the current file are auto completed, but not symbols outside the current file but inside the current project, then you probably have non-matching module names with their file names or a dub configuration not respecting your source folder. Make sure your source folder where the import/module names originate from is a valid relative folder or `"."` and make sure all your modules are named exactly as your file path + file name without the `.d` extension and without the leading `source` folder name.
+
+**Other issues**
+
+Create minimal reproduction steps in a hello world project and [open an issue](https://github.com/Pure-D/code-d/issues/new).
+
+### Language Feature Issues / Crashes
+
+In your user settings first switch the D Serve-D Release Channel (`d.servedReleaseChannel`) to `"nightly"` and **reload the window** to check if your issue isn't already fixed in the current master build. If it still persists, continue with the next paragraph.
+
+If you want to report issues with code-d first verify that it happens with a simple hello world project. Then make sure you have verbose logging enabled in your user settings. Open your User Settings as JSON (from the palette or the left-most button on the top right side of the tabs panel in the user settings GUI) and add the following line to your JSON:
+
+```json
+    "serve-d.trace.server": "verbose"
 ```
-dub build -build=release
-```
-Once the binary is built, ensure it is available on the path.
 
-## Install code-d
+VSCode will complain about it being a missing key, but don't worry about this and just insert it anyway:
 
-Use the built-in extension manager using `Ctrl-P` -> `ext install webfreak.code-d`
+![verbose config key in vscode config](https://wfr.moe/f6tfFL.png)
 
-OR
+When done, **reload the window**, reproduce your problem and immediately copy the output log to keep the log size down. Afterwards [open an issue with the log](https://github.com/Pure-D/code-d/issues/new) pasted into a code block (surrounded by \`\`\`), linked to GitHub Gist or as attachment.
 
-Run these commands to get the latest possibly unstable features:
+I recommend pasting longer than 50 line logs to [GitHub Gist](https://gist.github.com)
 
-```
-cd ~/.vscode/extensions/
-git clone https://github.com/WebFreak001/code-d.git
-cd code-d
-npm install
-node ./node_modules/vscode/bin/compile
-```
+![example output tab](https://wfr.moe/f6tEu1.png)
+
+Warning: the output tab might contain sensitive information about your code, so do it in a neutral temporary path with a neutral temporary minimal project like the hello world template.
