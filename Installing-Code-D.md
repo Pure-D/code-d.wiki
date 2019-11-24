@@ -1,5 +1,3 @@
-# Installing Code-D
-
 Installing code-d and all its dependencies can be done by simply installing code-d (`ext install webfreak.code-d`) from the VSCode marketplace inside the editor.
 
 ![search for code-d in VSCode marketplace](https://wfr.moe/f6t9Tx.png)
