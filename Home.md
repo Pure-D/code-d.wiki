@@ -1,6 +1,6 @@
 Code-D adds support for the [D Programming Language](http://dlang.org/) to Microsoft [Visual Studio Code](https://code.visualstudio.com/).
 
-# See --> [User Guide](https://github.com/Pure-D/code-d/blob/master/docs/index.md)
+# See --> [User Guide](https://github.com/Pure-D/code-d/blob/master/docs/index.md) <--
 
 Code-D has a variety of features aiming to improve the coding experience such as:
 
