@@ -1,5 +1,7 @@
 Code-D adds support for the [D Programming Language](http://dlang.org/) to Microsoft [Visual Studio Code](https://code.visualstudio.com/).
 
+# See --> [User Guide](https://github.com/Pure-D/code-d/blob/master/docs/index.md)
+
 Code-D has a variety of features aiming to improve the coding experience such as:
 
 * Full DUB integration
@@ -19,3 +21,5 @@ Code-D has a variety of features aiming to improve the coding experience such as
 * Showing GC calls from the profilegc.log file
 * Instantly running D source files using RDMD
 * Auto-Fix for issues like missing imports
+
+[all features](https://github.com/Pure-D/code-d/blob/master/docs/editing.md)
